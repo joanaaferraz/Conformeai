@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conforme</title>
+<meta name="description" content="Conforme: verificação da legislação de urbanismo e edificação dentro do Revit, enquanto desenha.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE simples e sóbrio
+   IDEA uma folha limpa, só texto bem arrumado
+   PICTURE nenhuma, a pedido
+   COLOUR branco e preto
+   TYPE Inter
+   LAYOUT uma coluna larga com secções separadas por linhas finas */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#000000,#f2f2f2);--mute:light-dark(#555555,#a8a8a8);--line:light-dark(#e3e3e3,#2a2a2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:0 max(5vw,16px)}
+section{padding:clamp(48px,7vw,96px) 0;border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;background:var(--ink);color:var(--bg);font-weight:600;font-size:16px;text-decoration:none;border-radius:4px}
+.btn:hover{opacity:.85}
+a:focus-visible{outline:3px solid var(--mute);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header .wrap{display:flex;align-items:center;gap:24px;min-height:72px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none;letter-spacing:-.01em}
+.sq{width:22px;height:22px;background:#000;flex:none}
+nav{display:flex;gap:24px;margin-left:auto;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--mute);font-size:15px}
+nav a:hover{color:var(--ink)}
+@media(max-width:640px){nav{display:none}}
+</style>
+<header><div class="wrap">
+  <a class="logo" href="#"><span class="sq" aria-hidden="true"></span>Conforme</a>
+  <nav aria-label="Principal">
+    <a href="#acesso">Contacto</a>
+  </nav>
+</div></header>
+
+<style>
+.hero{border-top:0;padding-top:clamp(56px,10vw,128px)}
+.hero h1{font-size:clamp(38px,6vw,64px);max-width:16ch}
+.hero p{font-size:clamp(18px,2vw,21px);color:var(--mute);max-width:56ch;margin-top:24px}
+.hero .btn{margin-top:32px}
+</style>
+<section class="hero"><div class="wrap">
+  <h1>A legislação verificada enquanto desenha.</h1>
+  <p>O Conforme trabalha dentro do Revit. Cruza o modelo BIM com a legislação aplicável ao lote, assinala não conformidades em tempo real, faz medições parametrizadas do modelo e prepara as submissões de cada fase do licenciamento, acompanhando o projecto desde o primeiro estudo até à obra.</p>
+  <a class="btn" href="mailto:info@conformeai.com?subject=Acesso%20antecipado%20ao%20Conforme">Pedir acesso antecipado</a>
+</div></section>
+
+<style>
+.cta h2{font-size:clamp(30px,4vw,44px);max-width:20ch}
+.cta p{color:var(--mute);margin-top:16px;max-width:50ch}
+.cta .btn{margin-top:28px}
+.cta .mail{margin-top:16px;font-size:15px}
+</style>
+<section class="cta" id="acesso"><div class="wrap">
+  <h2>Teste o Conforme no seu próximo projecto.</h2>
+  <p>O Conforme está em desenvolvimento. Procuramos ateliers para os primeiros testes em Revit.</p>
+  <a class="btn" href="mailto:info@conformeai.com?subject=Acesso%20antecipado%20ao%20Conforme">Pedir acesso antecipado</a>
+  <p class="mail">info@conformeai.com</p>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<footer><div class="wrap">
+  <span>© 2026 Conforme · Lisboa</span>
+  <a href="mailto:info@conformeai.com">info@conformeai.com</a>
+</div></footer>
+
+</body>
+</html>
