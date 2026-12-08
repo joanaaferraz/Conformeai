@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conforme</title>
+<meta name="description" content="O Conforme lê em tempo real o modelo BIM e verifica-o segundo todos os regulamentos legais aplicáveis no contexto de cada projecto.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE simples e sóbrio
+   IDEA uma folha limpa, só texto bem arrumado; no topo, um quarteirão em arame verificado piso a piso
+   PICTURE só a animação inicial, desenhada em canvas
+   COLOUR branco e preto
+   TYPE Inter
+   LAYOUT uma coluna larga; secções separadas por linhas finas; o questionário abre numa janela por cima */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#000000,#f2f2f2);--mute:light-dark(#555555,#a8a8a8);--line:light-dark(#e3e3e3,#2a2a2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2{font-weight:700;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h3{font-size:18px;font-weight:600;line-height:1.3;letter-spacing:-.01em;margin:0}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;background:var(--ink);color:var(--bg);font:600 16px Inter,system-ui,sans-serif;text-decoration:none;border:0;border-radius:4px;cursor:pointer}
+.btn:hover{opacity:.85}
+.btn:disabled{opacity:.5;cursor:wait}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--mute);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header .wrap{display:flex;align-items:center;gap:24px;min-height:72px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none;letter-spacing:-.01em}
+.sq{width:22px;height:22px;background:#000;flex:none}
+nav{margin-left:auto}
+nav a{text-decoration:none;color:var(--mute);font-size:15px}
+nav a:hover{color:var(--ink)}
+</style>
+<header><div class="wrap">
+  <a class="logo" href="#"><span class="sq" aria-hidden="true"></span>Conforme</a>
+  <nav aria-label="Principal"><a href="#acesso">Contacto</a></nav>
+</div></header>
+
+<style>
+section{padding:clamp(48px,7vw,96px) 0;border-top:1px solid var(--line)}
+.hero{position:relative;border-top:0;padding-top:clamp(56px,10vw,128px);overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent 34%,#000 66%);mask:linear-gradient(90deg,transparent 34%,#000 66%)}
+.hero h1{font-size:clamp(38px,6vw,64px);max-width:14ch}
+.hero .lede,.cta .lede,.hd .lede{font-size:clamp(18px,2vw,21px);color:var(--mute);max-width:56ch;margin-top:24px}
+.hero .lede{max-width:48ch}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero .sub{margin-top:16px;font-size:15px;color:var(--mute)}
+h2{font-size:clamp(30px,4vw,44px);max-width:22ch}
+.cta .acts{margin-top:28px}
+.cta .mail{margin-top:16px;font-size:15px;color:var(--mute)}
+@media(max-width:760px){#fx{-webkit-mask:none;mask:none}.hero{padding-bottom:300px}}
+</style>
+<section class="hero"><canvas id="fx" aria-hidden="true"></canvas><div class="wrap">
+  <h1>A legislação verificada enquanto desenha.</h1>
+  <p class="lede">O Conforme lê em tempo real o modelo BIM e verifica-o segundo todos os regulamentos legais aplicáveis no contexto de cada projecto. Cada falha vem com a medida e o artigo que a justifica.</p>
+  <div class="acts">
+    <button class="btn" type="button" data-abrir>Pedir acesso antecipado</button>
+    <a class="btn o" href="mailto:info@conformeai.com?subject=Marcar%20demonstra%C3%A7%C3%A3o%20do%20Conforme">Marcar demonstração</a>
+  </div>
+  <p class="sub">Ainda em desenvolvimento. Um email quando houver acesso, mais nada.</p>
+</div></section>
+
+<style>
+.hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:16px clamp(24px,5vw,72px);align-items:end}
+.hd .lede{margin-top:0;font-size:18px}
+@media(max-width:860px){.hd{grid-template-columns:minmax(0,1fr)}}
+.list{margin-top:40px;border-top:1px solid var(--ink)}
+.list>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:6px clamp(16px,4vw,48px);padding:20px 0;border-bottom:1px solid var(--line)}
+.list p{color:var(--mute)}
+@media(max-width:640px){.list>div{grid-template-columns:minmax(0,1fr)}}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,48px);margin-top:40px}
+.three>div{border-top:1px solid var(--ink);padding-top:20px}
+.three p{color:var(--mute);margin-top:8px;font-size:16px}
+@media(max-width:860px){.three{grid-template-columns:minmax(0,1fr)}}
+.note{margin-top:16px;font-size:14px;color:var(--mute)}
+</style>
+<section id="produto"><div class="wrap">
+  <div class="hd">
+    <h2>Do terreno à resposta da câmara.</h2>
+    <p class="lede">O que o MVP já mostra, em quatro passos.</p>
+  </div>
+  <div class="list" id="passos"></div>
+</div></section>
+
+<section id="porque"><div class="wrap">
+  <div class="hd">
+    <h2>Menos tempo em burocracias exigidas pelos municípios. Mais tempo para o projecto.</h2>
+    <p class="lede">Hoje a conformidade verifica-se à mão, no fim, contra regulamentos espalhados por dezenas de diplomas. O Conforme traz essa verificação para dentro do modelo, desde o primeiro volume.</p>
+  </div>
+  <div class="three">
+    <div><h3>Saiba o que pode construir antes do primeiro traço</h3><p>Para cada lote, o Conforme apura todos os requisitos e condicionantes aplicáveis: classe de solo, cércea, índice, afastamentos, servidões e zonas de protecção. Cada parâmetro mostra a fonte.</p></div>
+    <div><h3>Verifica enquanto modela</h3><p>O plug-in lê os Rooms que já define e os parâmetros de cada elemento e família. Normas nacionais, regionais e municipais são cruzadas sobre o mesmo modelo.</p></div>
+    <div><h3>Cada falha traz o artigo</h3><p>Valor medido, valor exigido, o artigo e o método de medição. Abre no Revit e corrige, ou justifica. Quando uma regra não se consegue medir, o Conforme diz.</p></div>
+  </div>
+</div></section>
+
+<style>
+table{width:100%;border-collapse:collapse;margin-top:40px;font-size:16px}
+th{text-align:left;font-weight:600;font-size:14px;color:var(--mute);padding:0 12px 10px 0;border-bottom:1px solid var(--ink)}
+td{padding:16px 12px 16px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td small{display:block;color:var(--mute);font-size:14px}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th.num{text-align:right}
+.st{font-weight:600;white-space:nowrap}
+.st.f::before{content:"";display:inline-block;width:8px;height:8px;background:var(--ink);margin-right:8px;vertical-align:1px}
+.st.c{color:var(--mute)}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:14px}}
+</style>
+<section id="verificacao"><div class="wrap">
+  <div class="hd">
+    <h2>Cada falha vem com a medida e o artigo.</h2>
+    <p class="lede">Um corte de uma habitação, com sala e corredor, verificado contra três regras.</p>
+  </div>
+  <table class="stack">
+    <thead><tr><th>Regra</th><th class="num">Medido</th><th class="num">Exigido</th><th>Resultado</th></tr></thead>
+    <tbody>
+      <tr><td>Pé-direito da sala<small>RGEU, art. 65.º · pavimento acabado ao tecto</small></td><td class="num">2,20 m</td><td class="num">≥ 2,40 m</td><td><span class="st f">Falha</span></td></tr>
+      <tr><td>Luz natural da sala<small>RGEU, art. 71.º</small></td><td class="num">7,8 %</td><td class="num">≥ 10 % da área</td><td><span class="st f">Falha</span></td></tr>
+      <tr><td>Largura do corredor<small>DL 163/2006</small></td><td class="num">1,20 m</td><td class="num">≥ 1,10 m</td><td><span class="st c">Cumpre</span></td></tr>
+    </tbody>
+  </table>
+  <p class="note">Exemplo ilustrativo. No produto, os valores são lidos do modelo Revit.</p>
+</div></section>
+
+<style>
+.law{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(16px,4vw,48px);margin-top:40px;border-top:1px solid var(--ink)}
+.law div{padding:14px 0;border-bottom:1px solid var(--line)}
+.law b{font-weight:600}
+.law span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:860px){.law{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.law{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="base-legal"><div class="wrap">
+  <div class="hd">
+    <h2>A base legal que estamos a mapear.</h2>
+    <p class="lede">Da lei de bases ao regulamento municipal. Nacional, regional e municipal.</p>
+  </div>
+  <div class="law" id="law"></div>
+</div></section>
+
+<section id="entrega"><div class="wrap">
+  <div class="hd">
+    <h2>O processo de entrega, montado a partir do modelo.</h2>
+    <p class="lede">A Portaria n.º 320/2026/1 fixou uma lista única de elementos instrutórios para todo o país. O Conforme sabe quais a sua operação exige, preenche o que vem do modelo e mostra o que ainda falta.</p>
+  </div>
+  <div class="list">
+    <div><h3>Anexo I · Requerimento</h3><p>O modelo obrigatório, preenchido.</p></div>
+    <div><h3>Anexo V · Elementos por operação e fase</h3><p>A lista certa para cada procedimento.</p></div>
+    <div><h3>Anexo VI · Condições de apresentação</h3><p>Formatos, assinaturas, índice e legendas.</p></div>
+    <div><h3>Anexo VII · Termos de responsabilidade</h3><p>Os modelos exigidos a autores e coordenador.</p></div>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Elementos instrutórios por operação</th><th class="num">Informação prévia</th><th class="num">Licença</th><th class="num">Comunicação prévia</th></tr></thead>
+      <tbody id="ops"></tbody>
+    </table>
+  </div>
+  <p class="note">Contagens do Anexo V da Portaria n.º 320/2026/1.</p>
+</div></section>
+
+<section id="camaras"><div class="wrap">
+  <div class="hd">
+    <h2>Para as câmaras, o pedido chega já verificado.</h2>
+    <p class="lede">A mesma verificação que o atelier correu acompanha o pedido. O técnico começa pelo que importa e os prazos legais ficam à vista.</p>
+  </div>
+  <div class="three">
+    <div><h3>Relatório com cada pedido</h3><p>Regras cumpridas, falhadas e sem resposta, cada uma com o artigo.</p></div>
+    <div><h3>Prazos em dias úteis</h3><p>Alertas antes do deferimento tácito, não depois.</p></div>
+    <div><h3>Uma resposta, ligada ao modelo</h3><p>Cada ponto do ofício aponta para o sítio no edifício.</p></div>
+  </div>
+</div></section>
+
+<style>
+.qs{margin-top:40px;border-top:1px solid var(--ink)}
+.qs details{border-bottom:1px solid var(--line)}
+.qs summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:20px 0;font-size:18px;font-weight:600;letter-spacing:-.01em}
+.qs summary::-webkit-details-marker{display:none}
+.qs summary::after{content:"+";flex:none;font-weight:400;font-size:22px;line-height:1;color:var(--mute)}
+.qs details[open] summary::after{content:"−"}
+.qs .a{padding:0 0 22px;color:var(--mute);max-width:64ch}
+</style>
+<section id="perguntas"><div class="wrap">
+  <div class="hd">
+    <h2>Perguntas frequentes.</h2>
+    <p class="lede">O Conforme está em construção. Isto é o que podemos dizer hoje.</p>
+  </div>
+  <div class="qs">
+    <details open><summary>Já posso usar o Conforme?</summary><div class="a">Ainda não. O produto está em desenvolvimento. Quem pedir acesso é o primeiro a ser chamado para os pilotos.</div></details>
+    <details><summary>Com que software funciona?</summary><div class="a">Começamos pelo Revit. O Conforme é um plug-in que lê o modelo que já tem: os Rooms, os usos de cada área e os parâmetros dos elementos e das famílias.</div></details>
+    <details><summary>Que regulamentos verifica?</summary><div class="a">Normas nacionais, regionais e municipais, e a forma como se sobrepõem: planos territoriais como o PDM, o RJUE, o RGEU, as acessibilidades (DL 163/2006) e os regulamentos municipais, medidos com as definições do DR 5/2019. Começamos por um número reduzido de municípios-piloto e alargamos concelho a concelho.</div></details>
+    <details><summary>O Conforme substitui o arquitecto?</summary><div class="a">Não. O Conforme mede, compara e propõe. O arquitecto confirma, corrige ou justifica. A decisão e a assinatura são sempre suas.</div></details>
+    <details><summary>E quando uma regra não se consegue medir no modelo?</summary><div class="a">Fica marcada como sem resposta, não como cumprida. Vê porque não foi possível medir e o que falta no modelo para a regra ser verificada.</div></details>
+    <details><summary>Trabalho numa câmara. Isto é para mim?</summary><div class="a">Sim. Estamos a desenhar o lado do município com o mesmo cuidado: a fila, os prazos e o relatório de verificação de cada pedido. Marque uma demonstração e diga-nos como trabalha a sua equipa.</div></details>
+  </div>
+</div></section>
+
+<section class="cta" id="acesso"><div class="wrap">
+  <h2>Seja dos primeiros a submeter conforme.</h2>
+  <p class="lede">Deixe o seu contacto e escrevemos quando abrirem os primeiros pilotos. Se preferir ver já, marque uma demonstração e mostramos-lhe o MVP.</p>
+  <div class="acts">
+    <button class="btn" type="button" data-abrir>Pedir acesso antecipado</button>
+    <a class="btn o" href="mailto:info@conformeai.com?subject=Marcar%20demonstra%C3%A7%C3%A3o%20do%20Conforme">Marcar demonstração</a>
+  </div>
+  <p class="mail">info@conformeai.com</p>
+</div></section>
+
+<style>
+dialog{width:min(520px,calc(100% - 32px));padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0 / .45)}
+.dlg{padding:clamp(24px,4vw,36px)}
+.dlg-top{display:flex;justify-content:space-between;align-items:start;gap:16px}
+.dlg h2{font-size:26px}
+.dlg .sub{color:var(--mute);font-size:15px;margin-top:8px}
+.x{flex:none;width:44px;height:44px;margin:-10px -10px 0 0;border:0;background:none;color:var(--ink);font-size:26px;line-height:1;cursor:pointer;border-radius:4px}
+form{display:grid;gap:16px;margin-top:24px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input{font:16px Inter,system-ui,sans-serif;min-height:48px;padding:10px 12px;border:1px solid var(--mute);border-radius:4px;background:var(--bg);color:var(--ink);width:100%}
+.opt{font-weight:400;color:var(--mute)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px}
+@media(max-width:480px){.row2{grid-template-columns:1fr}}
+form .btn{justify-self:start;margin-top:4px}
+#msg{font-size:15px;min-height:1.4em}
+#msg.err{color:#c0281b}
+.done{display:none;margin-top:24px}
+.done p{color:var(--mute)}
+.done .btn{margin-top:24px}
+dialog.ok form{display:none}
+dialog.ok .done{display:block}
+</style>
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <div class="dlg">
+    <div class="dlg-top">
+      <div>
+        <h2 id="dlg-t">Pedir acesso antecipado</h2>
+        <p class="sub">Preencha os dados abaixo e entraremos em contacto.</p>
+      </div>
+      <button class="x" type="button" id="fechar" aria-label="Fechar">×</button>
+    </div>
+    <form id="f" novalidate>
+      <label for="nome">Nome<input id="nome" name="Nome" autocomplete="name" required></label>
+      <label for="empresa">Empresa ou atelier <span class="opt">(opcional)</span><input id="empresa" name="Empresa" autocomplete="organization"></label>
+      <label for="email">Email<input id="email" name="Email" type="email" autocomplete="email" required></label>
+      <div class="row2">
+        <label for="cp">Código postal do projecto<input id="cp" name="Código postal" inputmode="numeric" autocomplete="off" placeholder="0000-000" maxlength="8" required></label>
+        <label for="localidade">Localidade do projecto<input id="localidade" name="Localidade" autocomplete="off" required></label>
+      </div>
+      <button class="btn" type="submit" id="enviar">Enviar pedido</button>
+      <p id="msg" role="status" aria-live="polite"></p>
+    </form>
+    <div class="done" role="status">
+      <h2>Obrigado.</h2>
+      <p style="margin-top:8px">Recebemos o seu pedido e entraremos em contacto em breve.</p>
+      <button class="btn" type="button" id="ok">Fechar</button>
+    </div>
+  </div>
+</dialog>
+
+<style>
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<footer><div class="wrap">
+  <span>© 2026 Conforme · Lisboa</span>
+  <a href="mailto:info@conformeai.com">info@conformeai.com</a>
+</div></footer>
+
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+
+  /* ---------- conteúdo em listas ---------- */
+  const PASSOS = [
+    ['Terreno', 'Para cada lote, o volume que pode construir: cércea, índice, afastamentos e restrições, com a fonte de cada parâmetro.'],
+    ['Verificação', 'O modelo é verificado em detalhe. Cada falha é sinalizada directamente na proposta, justificada e com opções para solucionar inconformidades.'],
+    ['Elementos instrutórios', 'Os elementos instrutórios são gerados, preenchidos e actualizados em concordância com o modelo, de acordo com a Portaria 320/2026/1.'],
+    ['Do lado da câmara', 'No município, cada pedido entra com o relatório de verificação e os prazos em dias úteis ficam disponíveis para toda a equipa.']
+  ];
+  $('passos').innerHTML = PASSOS.map(([t, p]) => `<div><h3>${t}</h3><p>${p}</p></div>`).join('');
+
+  const LEIS = [
+    ['RJUE', 'DL 555/99 · Urbanização e edificação'],
+    ['RGEU', 'DL 38 382 · Regra geral das edificações'],
+    ['PDM', 'Plano director municipal · Solo, índices e cérceas'],
+    ['Acessibilidades', 'DL 163/2006 · Habitação e edifícios públicos'],
+    ['Conceitos técnicos', 'DR 5/2019 · Como se mede'],
+    ['RJIGT', 'DL 80/2015 · Instrumentos de gestão territorial'],
+    ['Elementos instrutórios', 'Portaria 320/2026/1 · O que se entrega'],
+    ['RMUE', 'Regulamento municipal · Urbanização e edificação'],
+    ['SCIE', 'DL 220/2008 · Segurança contra incêndio'],
+    ['PU · PP', 'Planos de urbanização e pormenor · Regras da zona'],
+    ['REN · RAN', 'Servidões e restrições · Planta de condicionantes'],
+    ['Património', 'Lei 107/2001 · Zonas de protecção']
+  ];
+  $('law').innerHTML = LEIS.map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+
+  const OPS = [
+    ['Edificação', 59, 78, 86],
+    ['Loteamento', 65, 69, 77],
+    ['Urbanização', 59, 61, 71],
+    ['Demolição', 48, 53, 63],
+    ['Remodelação de terrenos', 46, 51, 62]
+  ];
+  $('ops').innerHTML = OPS.map(([n, a, b, c]) => `<tr><td>${n}</td><td class="num">${a}</td><td class="num">${b}</td><td class="num">${c}</td></tr>`).join('');
+
+  /* rótulos das células nas tabelas empilhadas (telemóvel) */
+  for (const c of document.querySelectorAll('.stack td')) {
+    let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan;
+    c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
+  }
+
+  /* ---------- animação inicial: um quarteirão em arame, verificado piso a piso ---------- */
+  {
+    const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fx = $('fx'), c = fx.getContext('2d'), hero = document.querySelector('.hero');
+    let W = 0, H = 0, on = true, raf = 0, INK = '0,0,0', BG = '#fff';
+    const cores = () => {
+      const m = getComputedStyle(document.body);
+      INK = (m.color.match(/\d+/g) || [0, 0, 0]).slice(0, 3).join(',');
+      BG = m.backgroundColor;
+    };
+    const rnd = ((s) => () => (s = s * 16807 % 2147483647) / 2147483647)(11), B = [];
+    for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) {
+      if (!i && !j) { B.push({x: 0, z: 0, w: .78, d: .78, h: 1.55, env: 1}); continue; }
+      if (rnd() < .14) continue;
+      B.push({x: i + (rnd() - .5) * .12, z: j + (rnd() - .5) * .12, w: .5 + rnd() * .34, d: .5 + rnd() * .34, h: .45 + rnd() * 1.7});
+    }
+    const size = () => {
+      const D = Math.min(devicePixelRatio || 1, 2);
+      W = fx.clientWidth; H = fx.clientHeight;
+      fx.width = W * D; fx.height = H * D; c.setTransform(D, 0, 0, D, 0, 0);
+      cores();
+    };
+    const draw = (t) => {
+      c.clearRect(0, 0, W, H);
+      const wide = W > 900, narrow = W <= 760;
+      const cx = wide ? W * .77 : W * .5, cy = narrow ? H - 120 : wide ? H * .66 : H * .6;
+      const S = narrow ? Math.min(W * .1, 44) : wide ? Math.min(W * .052, 80) : W * .12;
+      const a = .62 + t * .00004, ca = Math.cos(a), sa = Math.sin(a), cp = Math.cos(.61), sp = Math.sin(.61);
+      const P = (x, y, z) => { const X = x * ca - z * sa, Z = x * sa + z * ca, f = 9 / (9 + Z * cp - y * sp); return [cx + X * S * f, cy - (y * cp + Z * sp) * S * f]; };
+      const line = (p, q, al, w) => { c.strokeStyle = `rgba(${INK},${al})`; c.lineWidth = w || 1; c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.stroke(); };
+      const ring = (b, y, al, w, fill) => {
+        const k = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map((e) => P(b.x + e[0] * b.w / 2, y, b.z + e[1] * b.d / 2));
+        c.beginPath(); k.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath();
+        if (fill) { c.fillStyle = fill; c.fill(); }
+        c.strokeStyle = `rgba(${INK},${al})`; c.lineWidth = w || 1; c.stroke(); return k;
+      };
+      for (let i = -3; i <= 3; i++) { line(P(i - .5, 0, -3.5), P(i - .5, 0, 3.5), .07); line(P(-3.5, 0, i - .5), P(3.5, 0, i - .5), .07); }
+      const sy = (.5 - .5 * Math.cos(t * .00045)) * 2.5;
+      B.slice().sort((p, q) => (q.x * sa + q.z * ca) - (p.x * sa + p.z * ca)).forEach((b) => {
+        const done = sy >= b.h, lit = Math.min(b.h, sy);
+        ring(b, 0, b.env ? .9 : .34);
+        [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach((e) => {
+          const x = b.x + e[0] * b.w / 2, z = b.z + e[1] * b.d / 2;
+          line(P(x, 0, z), P(x, lit, z), b.env ? .9 : .42);
+          if (!done) line(P(x, lit, z), P(x, b.h, z), b.env ? .4 : .13);
+        });
+        ring(b, b.h, done ? (b.env ? 1 : .5) : (b.env ? .4 : .13), 1, b.env ? `rgba(${INK},${done ? .3 : .12})` : done ? `rgba(${INK},.035)` : 0);
+        if (!done) { const k = ring(b, sy, b.env ? 1 : .85, 1.25); c.fillStyle = `rgb(${INK})`; k.forEach((p) => c.fillRect(p[0] - 1.5, p[1] - 1.5, 3, 3)); }
+        if (b.env && wide) {
+          const p = P(b.x, b.h, b.z), tx = done ? 'LOTE · OK' : 'LOTE';
+          line(p, [p[0] + 46, p[1] - 54], .9);
+          c.font = '500 10.5px Inter,sans-serif';
+          const w = c.measureText(tx).width + 16;
+          c.fillStyle = `rgb(${INK})`; c.fillRect(p[0] + 46, p[1] - 72, w, 20);
+          c.fillStyle = BG; c.fillText(tx, p[0] + 54, p[1] - 58.5);
+        }
+      });
+    };
+    const loop = (t) => { draw(t); if (on && !RM) raf = requestAnimationFrame(loop); };
+    size();
+    const ro = new ResizeObserver(() => { size(); if (RM) draw(5200); });
+    ro.observe(hero);
+    const mo = new MutationObserver(() => { cores(); if (RM) draw(5200); });
+    mo.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { cores(); if (RM) draw(5200); });
+    const io = new IntersectionObserver((es) => { on = es[0].isIntersecting; cancelAnimationFrame(raf); if (on && !RM) raf = requestAnimationFrame(loop); });
+    io.observe(fx);
+    if (RM) draw(5200);
+    if (document.fonts) document.fonts.ready.then(() => RM && draw(5200));
+  }
+
+  /* ---------- formulário (FormSubmit) ---------- */
+  const DESTINO = 'https://formsubmit.co/ajax/info@conformeai.com';
+  const dlg = $('dlg');
+  const f = $('f');
+  const msg = $('msg');
+  const enviar = $('enviar');
+  const abrir = () => { dlg.classList.remove('ok'); msg.textContent = ''; dlg.showModal(); f.nome.focus(); };
+  const fechar = () => dlg.close();
+  document.querySelectorAll('[data-abrir]').forEach((b) => b.addEventListener('click', abrir));
+  $('fechar').addEventListener('click', fechar);
+  $('ok').addEventListener('click', fechar);
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) fechar(); });
+  f.cp.addEventListener('input', () => {
+    const d = f.cp.value.replace(/\D/g, '').slice(0, 7);
+    f.cp.value = d.length > 4 ? d.slice(0, 4) + '-' + d.slice(4) : d;
+  });
+
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const nome = f.nome.value.trim(), email = f.email.value.trim();
+    const cp = f.cp.value.trim(), localidade = f.localidade.value.trim();
+    msg.className = 'err';
+    if (!nome) { msg.textContent = 'Indique o seu nome.'; f.nome.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Indique um email válido.'; f.email.focus(); return; }
+    if (!/^\d{4}-\d{3}$/.test(cp)) { msg.textContent = 'Indique o código postal no formato 0000-000.'; f.cp.focus(); return; }
+    if (!localidade) { msg.textContent = 'Indique a localidade do projecto.'; f.localidade.focus(); return; }
+    msg.className = '';
+    msg.textContent = 'A enviar…';
+    enviar.disabled = true;
+    const dados = {
+      'Nome': nome,
+      'Empresa': f.empresa.value.trim(),
+      'Email': email,
+      'Código postal do projecto': cp,
+      'Localidade do projecto': localidade,
+      _subject: 'Pedido de acesso antecipado ao Conforme',
+      _replyto: email,
+      _template: 'table',
+      _captcha: 'false'
+    };
+    try {
+      const r = await fetch(DESTINO, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify(dados)
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
+      f.reset();
+      msg.textContent = '';
+      dlg.classList.add('ok');
+      enviar.disabled = false;
+    } catch (err) {
+      console.warn('FormSubmit (AJAX):', err.message);
+      // Alternativa: envio normal do formulário, sem AJAX. Volta a esta página com #obrigado.
+      dados._next = 'https://conformeai.com/#obrigado';
+      const alt = document.createElement('form');
+      alt.method = 'POST';
+      alt.action = DESTINO.replace('/ajax/', '/');
+      alt.acceptCharset = 'UTF-8';
+      for (const [k, v] of Object.entries(dados)) {
+        const i = document.createElement('input');
+        i.type = 'hidden'; i.name = k; i.value = v;
+        alt.appendChild(i);
+      }
+      document.body.appendChild(alt);
+      alt.submit();
+    }
+  });
+
+  if (location.hash === '#obrigado') {
+    history.replaceState(null, '', location.pathname);
+    dlg.classList.add('ok');
+    dlg.showModal();
+  }
+}
+</script>
+</body>
+</html>
