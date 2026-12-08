@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conforme</title>
+<meta name="description" content="Conforme: verificação da legislação de urbanismo e edificação dentro do Revit, enquanto desenha.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE simples e sóbrio
+   IDEA uma folha limpa, só texto bem arrumado
+   PICTURE nenhuma, a pedido
+   COLOUR branco e preto
+   TYPE Inter
+   LAYOUT uma coluna larga; o questionário abre numa janela por cima */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#000000,#f2f2f2);--mute:light-dark(#555555,#a8a8a8);--line:light-dark(#e3e3e3,#2a2a2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2{font-weight:700;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;background:var(--ink);color:var(--bg);font:600 16px Inter,system-ui,sans-serif;text-decoration:none;border:0;border-radius:4px;cursor:pointer}
+.btn:hover{opacity:.85}
+.btn:disabled{opacity:.5;cursor:wait}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--mute);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<style>
+header .wrap{display:flex;align-items:center;gap:24px;min-height:72px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none;letter-spacing:-.01em}
+.sq{width:22px;height:22px;background:#000;flex:none}
+nav{margin-left:auto}
+nav a{text-decoration:none;color:var(--mute);font-size:15px}
+nav a:hover{color:var(--ink)}
+</style>
+<header><div class="wrap">
+  <a class="logo" href="#"><span class="sq" aria-hidden="true"></span>Conforme</a>
+  <nav aria-label="Principal"><a href="#acesso">Contacto</a></nav>
+</div></header>
+
+<style>
+section{padding:clamp(48px,7vw,96px) 0;border-top:1px solid var(--line)}
+.hero{border-top:0;padding-top:clamp(56px,10vw,128px)}
+.hero h1{font-size:clamp(38px,6vw,64px);max-width:16ch}
+.hero .lede,.cta .lede{font-size:clamp(18px,2vw,21px);color:var(--mute);max-width:62ch;margin-top:24px}
+.hero .btn{margin-top:32px}
+.cta h2{font-size:clamp(30px,4vw,44px)}
+.cta .btn{margin-top:28px}
+.cta .mail{margin-top:16px;font-size:15px;color:var(--mute)}
+</style>
+<section class="hero"><div class="wrap">
+  <h1>A legislação verificada enquanto desenha.</h1>
+  <p class="lede">O Conforme trabalha dentro do Revit. Cruza o modelo BIM com a legislação aplicável ao lote, assinala não conformidades em tempo real, faz medições parametrizadas do modelo e prepara as submissões de cada fase do licenciamento, acompanhando o projecto desde o primeiro estudo até à obra.</p>
+  <button class="btn" type="button" id="abrir">Pedir acesso antecipado</button>
+</div></section>
+
+<section class="cta" id="acesso"><div class="wrap">
+  <h2>Teste o Conforme no seu próximo projecto.</h2>
+  <p class="lede">O Conforme está em desenvolvimento para modelos em <span style="white-space:nowrap">formato .rvt</span> em Portugal.</p>
+  <a class="btn" href="mailto:info@conformeai.com?subject=Saber%20mais%20sobre%20o%20Conforme">Saiba mais</a>
+  <p class="mail">info@conformeai.com</p>
+</div></section>
+
+<style>
+dialog{width:min(520px,calc(100% - 32px));padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0 / .45)}
+.dlg{padding:clamp(24px,4vw,36px)}
+.dlg-top{display:flex;justify-content:space-between;align-items:start;gap:16px}
+.dlg h2{font-size:26px}
+.dlg .sub{color:var(--mute);font-size:15px;margin-top:8px}
+.x{flex:none;width:44px;height:44px;margin:-10px -10px 0 0;border:0;background:none;color:var(--ink);font-size:26px;line-height:1;cursor:pointer;border-radius:4px}
+form{display:grid;gap:16px;margin-top:24px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input{font:16px Inter,system-ui,sans-serif;min-height:48px;padding:10px 12px;border:1px solid var(--mute);border-radius:4px;background:var(--bg);color:var(--ink);width:100%}
+.opt{font-weight:400;color:var(--mute)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px}
+@media(max-width:480px){.row2{grid-template-columns:1fr}}
+form .btn{justify-self:start;margin-top:4px}
+#msg{font-size:15px;min-height:1.4em}
+#msg.err{color:#c0281b}
+.done{display:none;margin-top:24px}
+.done p{color:var(--mute)}
+.done .btn{margin-top:24px}
+dialog.ok form{display:none}
+dialog.ok .done{display:block}
+</style>
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <div class="dlg">
+    <div class="dlg-top">
+      <div>
+        <h2 id="dlg-t">Pedir acesso antecipado</h2>
+        <p class="sub">Preencha os dados abaixo e entraremos em contacto.</p>
+      </div>
+      <button class="x" type="button" id="fechar" aria-label="Fechar">×</button>
+    </div>
+    <form id="f" novalidate>
+      <label for="nome">Nome<input id="nome" name="Nome" autocomplete="name" required></label>
+      <label for="empresa">Empresa ou atelier <span class="opt">(opcional)</span><input id="empresa" name="Empresa" autocomplete="organization"></label>
+      <label for="email">Email<input id="email" name="Email" type="email" autocomplete="email" required></label>
+      <div class="row2">
+        <label for="cp">Código postal do projecto<input id="cp" name="Código postal" inputmode="numeric" autocomplete="off" placeholder="0000-000" maxlength="8" required></label>
+        <label for="localidade">Localidade do projecto<input id="localidade" name="Localidade" autocomplete="off" required></label>
+      </div>
+      <button class="btn" type="submit" id="enviar">Enviar pedido</button>
+      <p id="msg" role="status" aria-live="polite"></p>
+    </form>
+    <div class="done" role="status">
+      <h2>Obrigado.</h2>
+      <p style="margin-top:8px">Recebemos o seu pedido e entraremos em contacto em breve.</p>
+      <button class="btn" type="button" id="ok">Fechar</button>
+    </div>
+  </div>
+</dialog>
+
+<style>
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<footer><div class="wrap">
+  <span>© 2026 Conforme · Lisboa</span>
+  <a href="mailto:info@conformeai.com">info@conformeai.com</a>
+</div></footer>
+
+<script>
+{
+  const DESTINO = 'https://formsubmit.co/ajax/info@conformeai.com';
+  const dlg = document.getElementById('dlg');
+  const f = document.getElementById('f');
+  const msg = document.getElementById('msg');
+  const enviar = document.getElementById('enviar');
+  const abrir = () => { dlg.classList.remove('ok'); msg.textContent = ''; dlg.showModal(); f.nome.focus(); };
+  const fechar = () => dlg.close();
+  document.getElementById('abrir').addEventListener('click', abrir);
+  document.getElementById('fechar').addEventListener('click', fechar);
+  document.getElementById('ok').addEventListener('click', fechar);
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) fechar(); });
+  f.cp.addEventListener('input', () => {
+    const d = f.cp.value.replace(/\D/g, '').slice(0, 7);
+    f.cp.value = d.length > 4 ? d.slice(0, 4) + '-' + d.slice(4) : d;
+  });
+
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const nome = f.nome.value.trim(), email = f.email.value.trim();
+    const cp = f.cp.value.trim(), localidade = f.localidade.value.trim();
+    msg.className = 'err';
+    if (!nome) { msg.textContent = 'Indique o seu nome.'; f.nome.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Indique um email válido.'; f.email.focus(); return; }
+    if (!/^\d{4}-\d{3}$/.test(cp)) { msg.textContent = 'Indique o código postal no formato 0000-000.'; f.cp.focus(); return; }
+    if (!localidade) { msg.textContent = 'Indique a localidade do projecto.'; f.localidade.focus(); return; }
+    msg.className = '';
+    msg.textContent = 'A enviar…';
+    enviar.disabled = true;
+    const dados = {
+      'Nome': nome,
+      'Empresa': f.empresa.value.trim(),
+      'Email': email,
+      'Código postal do projecto': cp,
+      'Localidade do projecto': localidade,
+      _subject: 'Pedido de acesso antecipado ao Conforme',
+      _replyto: email,
+      _template: 'table',
+      _captcha: 'false'
+    };
+    try {
+      const r = await fetch(DESTINO, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify(dados)
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
+      f.reset();
+      msg.textContent = '';
+      dlg.classList.add('ok');
+      enviar.disabled = false;
+    } catch (err) {
+      console.warn('FormSubmit (AJAX):', err.message);
+      // Alternativa: envio normal do formulário, sem AJAX. Volta a esta página com #obrigado.
+      dados._next = 'https://conformeai.com/#obrigado';
+      const alt = document.createElement('form');
+      alt.method = 'POST';
+      alt.action = DESTINO.replace('/ajax/', '/');
+      alt.acceptCharset = 'UTF-8';
+      for (const [k, v] of Object.entries(dados)) {
+        const i = document.createElement('input');
+        i.type = 'hidden'; i.name = k; i.value = v;
+        alt.appendChild(i);
+      }
+      document.body.appendChild(alt);
+      alt.submit();
+    }
+  });
+
+  if (location.hash === '#obrigado') {
+    history.replaceState(null, '', location.pathname);
+    dlg.classList.add('ok');
+    dlg.showModal();
+  }
+}
+</script>
+</body>
+</html>
